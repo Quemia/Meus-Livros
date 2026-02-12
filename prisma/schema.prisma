@@ -1,0 +1,86 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum StatusLivro {
+  A_LER
+  LENDO
+  LIDO
+}
+
+
+model Usuario {
+  id       String         @id @default(uuid()) @db.Uuid
+  nome     String
+  email    String         @unique
+  senha    String
+  admin    Boolean        @default(false)
+
+  created  DateTime       @default(now()) @db.Timestamptz(6)
+  updated  DateTime       @updatedAt @db.Timestamptz(6)
+
+  livros   UsuariosLivros[]
+}
+
+
+model Autor {
+  id      String   @id @default(uuid()) @db.Uuid
+  nome    String
+
+  created DateTime @default(now()) @db.Timestamptz(6)
+  updated DateTime @updatedAt @db.Timestamptz(6)
+
+  livros  Livro[]
+}
+
+
+model Assunto {
+  id        String   @id @default(uuid()) @db.Uuid
+  descricao String
+
+  created   DateTime @default(now()) @db.Timestamptz(6)
+  updated   DateTime @updatedAt @db.Timestamptz(6)
+
+  livros    Livro[]
+}
+
+model Livro {
+  id        String   @id @default(uuid()) @db.Uuid
+  titulo    String
+
+  autorId   String   @db.Uuid
+  assuntoId String   @db.Uuid
+
+  urlImagem String?
+
+  created   DateTime @default(now()) @db.Timestamptz(6)
+  updated   DateTime @updatedAt @db.Timestamptz(6)
+
+  autor     Autor    @relation(fields: [autorId], references: [id], onDelete: Restrict)
+  assunto   Assunto  @relation(fields: [assuntoId], references: [id], onDelete: Restrict)
+
+  usuarios  UsuariosLivros[]
+}
+
+
+model UsuariosLivros {
+  id         String      @id @default(uuid()) @db.Uuid
+
+  usuarioId  String      @db.Uuid
+  livroId    String      @db.Uuid
+
+  status     StatusLivro @default(A_LER)
+  dataStatus DateTime    @default(now()) @db.Timestamptz(6)
+
+  usuario    Usuario     @relation(fields: [usuarioId], references: [id], onDelete: Cascade)
+  livro      Livro       @relation(fields: [livroId], references: [id], onDelete: Cascade)
+
+  @@unique([usuarioId, livroId])
+  @@index([usuarioId])
+  @@index([livroId])
+}
