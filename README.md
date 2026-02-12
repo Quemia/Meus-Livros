@@ -51,7 +51,7 @@ então você instalará os pacotes necessários e executará o código:
 Vizualização do Swagger
 
 ```shell
-  $ [[localhost:3000/api](http://localhost:3000/api)]
+  $ http://localhost:3000/api
 ```
 
 ### Author :black_nib:
