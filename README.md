@@ -48,6 +48,11 @@ então você instalará os pacotes necessários e executará o código:
   $ npm run start:dev
 ```
 
+Vizualização do Swagger
+
+```shell
+  $ [localhost:3000/api](http://localhost:3000/api))
+```
 
 ### Author :black_nib:
 Quemia Oliveira - Code and Documentation [Linkedin](https://www.linkedin.com/in/quemia-caroline-alves-de-oliveira-635042209/)
